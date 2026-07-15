@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTech Solutions | Digital Transformation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        darkBg: '#090d16',
+                        darkCard: '#0f172a',
+                        neonCyan: '#00f2fe',
+                        neonPurple: '#9d4edd',
+                        neonGreen: '#39ff14',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090d16;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* IT Tech Grid Background */
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 242, 254, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 242, 254, 0.5);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.15);
+            transform: translateY(-5px);
+        }
+
+        /* Glowing Effects */
+        .neon-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+        .neon-glow-purple {
+            text-shadow: 0 0 10px rgba(157, 78, 221, 0.6);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f2fe;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased tech-grid">
+
+    <!-- NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 w-full border-b border-slate-800 bg-darkBg/80 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-tr from-neonCyan to-neonPurple p-0.5">
+                    <div class="flex h-full w-full items-center justify-center rounded-[6px] bg-darkBg">
+                        <i class="fa-solid fa-cubes text-neonCyan"></i>
+                    </div>
+                </div>
+                <span class="text-xl font-extrabold tracking-wider text-white">NEXUS<span class="text-neonCyan">TECH</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden space-x-8 md:flex">
+                <a href="#home" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan">Bosh sahifa</a>
+                <a href="#services" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan">Xizmatlar</a>
+                <a href="#portfolio" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan">Loyihalar</a>
+                <a href="#about" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan">Biz haqimizda</a>
+                <a href="#team" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan">Jamoa</a>
+                <a href="#contact" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan">Aloqa</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="#contact" class="relative inline-flex items-center justify-center p-0.5 mb-2 mr-2 overflow-hidden text-sm font-medium rounded-lg group bg-gradient-to-br from-neonCyan to-neonPurple group-hover:from-neonCyan group-hover:to-neonPurple text-white focus:ring-4 focus:outline-none focus:ring-cyan-800">
+                    <span class="relative px-5 py-2 transition-all ease-in duration-75 bg-darkBg rounded-md group-hover:bg-opacity-0">
+                        Loyihani boshlash
+                    </span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Burger -->
+            <button id="menu-btn" class="text-2xl text-white md:hidden focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden border-b border-slate-800 bg-darkBg px-6 py-4 md:hidden">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="mobile-link text-slate-300 hover:text-neonCyan">Bosh sahifa</a>
+                <a href="#services" class="mobile-link text-slate-300 hover:text-neonCyan">Xizmatlar</a>
+                <a href="#portfolio" class="mobile-link text-slate-300 hover:text-neonCyan">Loyihalar</a>
+                <a href="#about" class="mobile-link text-slate-300 hover:text-neonCyan">Biz haqimizda</a>
+                <a href="#team" class="mobile-link text-slate-300 hover:text-neonCyan">Jamoa</a>
+                <a href="#contact" class="mobile-link text-slate-300 hover:text-neonCyan">Aloqa</a>
+                <a href="#contact" class="w-full text-center py-2.5 rounded bg-gradient-to-r from-neonCyan to-neonPurple text-white font-bold">Loyihani boshlash</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative flex min-h-[calc(100vh-73px)] items-center justify-center px-6 py-12 md:py-24">
+        <!-- Glowing Ambient Lights -->
+        <div class="absolute top-1/4 left-1/4 -z-10 h-96 w-96 rounded-full bg-neonCyan/10 blur-[120px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 -z-10 h-96 w-96 rounded-full bg-neonPurple/10 blur-[120px]"></div>
+
+        <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
+            <!-- Text Content -->
+            <div class="space-y-6">
+                <div class="inline-flex items-center space-x-2 rounded-full border border-neonCyan/30 bg-neonCyan/10 px-4 py-1.5 text-xs font-semibold text-neonCyan uppercase tracking-widest">
+                    <span class="flex h-2 w-2 rounded-full bg-neonCyan animate-ping"></span>
+                    <span>Raqamli Kelajak Markazi</span>
+                </div>
+                <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                    Biz g'oyalarni <br>
+                    <span class="bg-gradient-to-r from-neonCyan to-neonPurple bg-clip-text text-transparent neon-glow-cyan">Raqamli Haqiqatga</span> aylantiramiz
+                </h1>
+                <p class="text-lg text-slate-400">
+                    Zamonaviy IT-yechimlar, mukammal dasturiy ta'minot va kiber-xavfsiz tizimlar orqali biznesingizni global darajaga ko'taring. Biz bilan ishonchli kelajak quring.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#services" class="px-8 py-3.5 rounded-lg bg-gradient-to-r from-neonCyan to-neonPurple text-darkBg font-extrabold hover:opacity-90 shadow-lg shadow-neonCyan/20 transition duration-300">
+                        Xizmatlar bilan tanishish
+                    </a>
+                    <a href="#contact" class="px-8 py-3.5 rounded-lg border border-slate-700 hover:border-neonCyan text-white font-semibold transition duration-300">
+                        Bizga yozing
+                    </a>
+                </div>
+            </div>
+
+            <!-- High-Tech Graphic / Coding Simulation -->
+            <div class="relative mx-auto w-full max-w-md md:max-w-none">
+                <div class="glass-card rounded-xl p-6 border border-slate-800 relative">
+                    <!-- Terminal Header -->
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+                        <div class="flex space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        </div>
+                        <span class="text-xs font-mono text-slate-500">nexus_core_system.py</span>
+                        <i class="fa-solid fa-terminal text-slate-500 text-xs"></i>
+                    </div>
+                    <!-- Coding block -->
+                    <pre class="font-mono text-xs md:text-sm text-slate-300 space-y-1 overflow-x-auto leading-relaxed">
+<span class="text-purple-400">import</span> nexus_tech <span class="text-purple-400">as</span> nt
+
+<span class="text-green-400"># Kompaniya tizimini ishga tushirish</span>
+company = nt.ITCompany(<span class="text-yellow-300">"NexusTech"</span>)
+company.set_mission(<span class="text-yellow-300">"Digital Transformation"</span>)
+
+services = [
+    <span class="text-cyan-400">"Web Development"</span>, 
+    <span class="text-cyan-400">"Cybersecurity"</span>, 
+    <span class="text-cyan-400">"Cloud DevOps"</span>
+]
+
+<span class="text-purple-400">for</span> service <span class="text-purple-400">in</span> services:
+    company.deploy(service)
+    <span class="text-slate-500"># [STATUS]: SUCCESSFUL</span>
+
+print(<span class="text-yellow-300">"Tizim muvaffaqiyatli yuklandi! 🚀"</span>)
+                    </pre>
+                </div>
+                <!-- Backlight glow decoration -->
+                <div class="absolute -inset-1 rounded-xl bg-gradient-to-r from-neonCyan to-neonPurple opacity-30 blur-lg -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="px-6 py-20 md:py-28 bg-slate-950/40 border-y border-slate-900">
+        <div class="mx-auto max-w-7xl">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs font-bold text-neonCyan uppercase tracking-widest">Kompaniya imkoniyatlari</h2>
+                <h3 class="text-3xl font-extrabold sm:text-4xl">Xizmatlarimiz</h3>
+                <div class="h-1 w-20 bg-gradient-to-r from-neonCyan to-neonPurple mx-auto rounded"></div>
+                <p class="text-slate-400">Eng so'nggi texnologiyalar yordamida har qanday murakkablikdagi IT-yechimlarni taqdim etamiz.</p>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-neonCyan mb-6">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">Custom Software</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Biznesingiz ehtiyojlariga moslashtirilgan, mukammal va kengayuvchan murakkab veb hamda desktop tizimlar ishlab chiqish.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center text-neonCyan text-xs font-bold cursor-pointer hover:underline">
+                        Batafsil <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-neonPurple mb-6">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">Mobile Apps</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            iOS va Android platformalari uchun tez, xavfsiz va chiroyli UX/UI dizaynga ega bo'lgan ilovalarni yaratish.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center text-neonPurple text-xs font-bold cursor-pointer hover:underline">
+                        Batafsil <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-red-500 mb-6">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">Cybersecurity</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Tizimingiz va ma'lumotlar omboringiz xavfsizligini ta'minlash, penetratsion testlar hamda himoya devorlarini o'rnatish.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center text-red-500 text-xs font-bold cursor-pointer hover:underline">
+                        Batafsil <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-neonGreen mb-6">
+                            <i class="fa-solid fa-cloud-bolt"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">Cloud & DevOps</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            AWS, Azure, Google Cloud tizimlarini sozlash, CI/CD jarayonlarini avtomatlashtirish va server infratuzilmasini qurish.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center text-neonGreen text-xs font-bold cursor-pointer hover:underline">
+                        Batafsil <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-yellow-500 mb-6">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">AI & Machine Learning</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Sun'iy intellekt integratsiyasi, chatbotlar yaratish, ma'lumotlar tahlili va bashorat qiluvchi aqlli modellarni joriy etish.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center text-yellow-500 text-xs font-bold cursor-pointer hover:underline">
+                        Batafsil <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-pink-500 mb-6">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">UI/UX Design</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Mijozlar diqqatini tortadigan qulay, intuitiv va juda chiroyli zamonaviy veb hamda mobil dizayn prototiplarini yaratish.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center text-pink-500 text-xs font-bold cursor-pointer hover:underline">
+                        Batafsil <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="px-6 py-20 md:py-28">
+        <div class="mx-auto max-w-7xl">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs font-bold text-neonPurple uppercase tracking-widest">Bajarilgan ishlarimiz</h2>
+                <h3 class="text-3xl font-extrabold sm:text-4xl">Muvaffaqiyatli Loyihalar</h3>
+                <div class="h-1 w-20 bg-gradient-to-r from-neonCyan to-neonPurple mx-auto rounded"></div>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <div class="relative h-48 bg-slate-900 flex items-center justify-center overflow-hidden">
+                        <!-- Simulated Tech Design instead of local images -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-neonCyan/20 to-slate-950 flex items-center justify-center font-mono text-3xl font-extrabold text-neonCyan">
+                            FINTECH APP
+                        </div>
+                        <div class="absolute inset-0 bg-darkBg/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 border border-neonCyan text-neonCyan rounded text-xs font-bold">LOYIHANI KO'RISH</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">React Native</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">Node.js</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">AWS</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Apex Banking Platform</h4>
+                        <p class="text-slate-400 text-sm">Xalqaro tranzaksiyalar uchun kiber-himoyalangan mobil va veb-banking tizimi.</p>
+                        <button class="text-xs font-bold text-neonCyan hover:underline">Batafsil o'qish <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <div class="relative h-48 bg-slate-900 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-neonPurple/20 to-slate-950 flex items-center justify-center font-mono text-3xl font-extrabold text-neonPurple">
+                            AI MEDIC
+                        </div>
+                        <div class="absolute inset-0 bg-darkBg/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 border border-neonPurple text-neonPurple rounded text-xs font-bold">LOYIHANI KO'RISH</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">Python</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">TensorFlow</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">React</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Smart Diagnostics AI</h4>
+                        <p class="text-slate-400 text-sm">Rentgen rasmlarini sun'iy intellekt orqali 98% aniqlikda tahlil qiluvchi tibbiy tizim.</p>
+                        <button class="text-xs font-bold text-neonPurple hover:underline">Batafsil o'qish <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <div class="relative h-48 bg-slate-900 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-neonGreen/20 to-slate-950 flex items-center justify-center font-mono text-3xl font-extrabold text-neonGreen">
+                            ECO-SaaS
+                        </div>
+                        <div class="absolute inset-0 bg-darkBg/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 border border-neonGreen text-neonGreen rounded text-xs font-bold">LOYIHANI KO'RISH</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">Vue.js</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">GoLang</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-bold font-mono">Kubernetes</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">EcoFlow ERP</h4>
+                        <p class="text-slate-400 text-sm">Zavodlar va yirik korxonalar uchun resurslarni hisoblovchi yashil bulutli boshqaruv platformasi.</p>
+                        <button class="text-xs font-bold text-neonGreen hover:underline">Batafsil o'qish <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS & ABOUT SECTION -->
+    <section id="about" class="px-6 py-20 md:py-28 bg-slate-950/40 border-y border-slate-900">
+        <div class="mx-auto max-w-7xl">
+            <div class="grid gap-16 lg:grid-cols-2 lg:items-center">
+                <!-- Info text -->
+                <div class="space-y-6">
+                    <h2 class="text-xs font-bold text-neonCyan uppercase tracking-widest">Kompaniya haqida</h2>
+                    <h3 class="text-3xl font-extrabold sm:text-4xl text-white">Biz haqiqiy innovatsiyalar ustida ishlaymiz</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        NexusTech o'z faoliyatini boshlaganidan buyon mijozlar uchun nafaqat chiroyli dizayn, balki yuqori yuklamalarga chidamli, tezkor va biznes unumdorligini kafolatlovchi backend tizimlarni loyihalash ustida ishlab keladi. Bizning jamoamiz mukammallikka intiladi.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-neonCyan text-lg"><i class="fa-solid fa-circle-check"></i></span>
+                            <p class="text-slate-300 text-sm"><strong class="text-white">Professional jamoa:</strong> Har bir yo'nalish bo'yicha kuchli senior muhandislar.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-neonCyan text-lg"><i class="fa-solid fa-circle-check"></i></span>
+                            <p class="text-slate-300 text-sm"><strong class="text-white">Mijozlar ishonchi:</strong> 100% barcha shartnomalar bo'yicha o'z vaqtida topshirish darajasi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <span class="text-4xl font-extrabold text-neonCyan tracking-tight">100+</span>
+                        <p class="text-xs text-slate-400 mt-2 uppercase font-bold tracking-wider">Topshirilgan Loyihalar</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <span class="text-4xl font-extrabold text-neonPurple tracking-tight">50+</span>
+                        <p class="text-xs text-slate-400 mt-2 uppercase font-bold tracking-wider">Kuchli Mutaxassislar</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <span class="text-4xl font-extrabold text-neonGreen tracking-tight">99%</span>
+                        <p class="text-xs text-slate-400 mt-2 uppercase font-bold tracking-wider">Mijozlar Roziligi</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <span class="text-4xl font-extrabold text-yellow-500 tracking-tight">24/7</span>
+                        <p class="text-xs text-slate-400 mt-2 uppercase font-bold tracking-wider">Texnik Qo'llab-quvvatlash</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section id="team" class="px-6 py-20 md:py-28">
+        <div class="mx-auto max-w-7xl">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs font-bold text-neonCyan uppercase tracking-widest">Bizning jamoamiz</h2>
+                <h3 class="text-3xl font-extrabold sm:text-4xl">Dasturlash Ustozlari</h3>
+                <div class="h-1 w-20 bg-gradient-to-r from-neonCyan to-neonPurple mx-auto rounded"></div>
+            </div>
+
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <!-- Member 1 -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-neonCyan bg-slate-800 flex items-center justify-center">
+                        <!-- Icon placeholder instead of static image to make it work anywhere -->
+                        <i class="fa-solid fa-user-tie text-5xl text-neonCyan"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Anvar Alimov</h4>
+                    <p class="text-xs text-neonCyan font-mono mt-1 mb-4">CEO & Founder</p>
+                    <div class="flex justify-center space-x-3 text-slate-400 text-sm">
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-neonPurple bg-slate-800 flex items-center justify-center">
+                        <i class="fa-solid fa-user-ninja text-5xl text-neonPurple"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Jasur Karimov</h4>
+                    <p class="text-xs text-neonPurple font-mono mt-1 mb-4">Chief Software Architect</p>
+                    <div class="flex justify-center space-x-3 text-slate-400 text-sm">
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-neonGreen bg-slate-800 flex items-center justify-center">
+                        <i class="fa-solid fa-user-shield text-5xl text-neonGreen"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Sardor Rahimov</h4>
+                    <p class="text-xs text-neonGreen font-mono mt-1 mb-4">Head of Cybersecurity</p>
+                    <div class="flex justify-center space-x-3 text-slate-400 text-sm">
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-pink-500 bg-slate-800 flex items-center justify-center">
+                        <i class="fa-solid fa-user-gear text-5xl text-pink-500"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Lola Azimova</h4>
+                    <p class="text-xs text-pink-500 font-mono mt-1 mb-4">Lead UI/UX Designer</p>
+                    <div class="flex justify-center space-x-3 text-slate-400 text-sm">
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-figma"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="px-6 py-20 md:py-28 bg-slate-950/40 border-t border-slate-900">
+        <div class="mx-auto max-w-7xl">
+            <div class="grid gap-12 lg:grid-cols-2">
+                <!-- Form & Info Card -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-xs font-bold text-neonCyan uppercase tracking-widest">Loyihangiz bormi?</h2>
+                        <h3 class="text-3xl font-extrabold text-white mt-2">Keling, hamkorlik qilamiz!</h3>
+                        <p class="text-slate-400 mt-4 leading-relaxed">
+                            Murojaat qiling va loyihangiz tahlilidan boshlab uning to'liq ishlab chiqilishigacha bepul konsultatsiyaga ega bo'ling.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-900 text-neonCyan border border-slate-800">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 block">Email manzilingiz</span>
+                                <a href="mailto:info@nexustech.uz" class="text-sm font-bold text-white hover:text-neonCyan">info@nexustech.uz</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-900 text-neonPurple border border-slate-800">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 block">Telefon raqamimiz</span>
+                                <a href="tel:+998991234567" class="text-sm font-bold text-white hover:text-neonPurple">+998 (99) 123-45-67</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-900 text-neonGreen border border-slate-800">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 block">Bizning ofis</span>
+                                <p class="text-sm font-bold text-white">Toshkent, Chilonzor tumani, Bunyodkor ko'chasi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <div class="glass-card rounded-2xl p-8 border border-slate-800">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Ism-familyangiz</label>
+                            <input type="text" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-neonCyan transition duration-300" placeholder="Masalan: Jamshid">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Elektron pochta</label>
+                            <input type="email" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-neonCyan transition duration-300" placeholder="Masalan: user@mail.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Sizni qaysi xizmat qiziqtiradi?</label>
+                            <select class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-sm text-slate-300 focus:outline-none focus:border-neonCyan transition duration-300">
+                                <option>Dasturiy Ta'minot (Custom Web/Desktop)</option>
+                                <option>Mobil Ilovalar (iOS & Android)</option>
+                                <option>Kiber-xavfsizlik (Audit)</option>
+                                <option>SaaS & Bulutli Tizimlar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Loyiha haqida batafsil</label>
+                            <textarea rows="4" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-neonCyan transition duration-300" placeholder="G'oyangizni qisqacha yozing..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-lg bg-gradient-to-r from-neonCyan to-neonPurple text-darkBg font-extrabold hover:opacity-90 transition duration-300 uppercase tracking-wider text-sm shadow-md shadow-neonCyan/10">
+                            Xabar Yuborish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-900 px-6 py-12 bg-slate-950">
+        <div class="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-2">
+                <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-neonCyan to-neonPurple p-0.5">
+                    <div class="flex h-full w-full items-center justify-center rounded-[6px] bg-darkBg">
+                        <i class="fa-solid fa-cubes text-neonCyan text-sm"></i>
+                    </div>
+                </div>
+                <span class="text-lg font-bold text-white">NEXUS<span class="text-neonCyan">TECH</span></span>
+            </div>
+            <p class="text-xs text-slate-500 text-center md:text-left">
+                &copy; <span id="year"></span> NexusTech IT-Kompaniyasi. Barcha huquqlar himoyalangan.
+            </p>
+            <div class="flex space-x-4 text-slate-400">
+                <a href="#" class="hover:text-neonCyan text-lg transition"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="hover:text-neonCyan text-lg transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-neonCyan text-lg transition"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-neonCyan text-lg transition"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR DYNAMIC ACTIONS -->
+    <script>
+        // Set dynamic date in footer
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        // Responsive Hamburger Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile drawer when link clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form Submit simulation
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Rahmat! Xabaringiz yuborildi. NexusTech mutaxassislari tez fursatda siz bilan bog'lanishadi. 🚀");
+            form.reset();
+        });
+    </script>
+</body>
+</html>
